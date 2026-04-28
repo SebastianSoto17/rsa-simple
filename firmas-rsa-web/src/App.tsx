@@ -144,8 +144,8 @@ export default function App() {
       }
 
       const firmaNumero = Number(firmaTexto);
-      if (!Number.isInteger(firmaNumero)) {
-        throw new Error("La firma debe ser un número entero.");
+      if (!firmaTexto.trim() || !Number.isInteger(firmaNumero) || firmaNumero <= 0) {
+        throw new Error("La firma debe ser un número entero positivo.");
       }
 
       const llavePublicaManual: Llave = [

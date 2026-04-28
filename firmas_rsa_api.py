@@ -8,7 +8,7 @@ from flask import Flask, jsonify, request
 
 
 def cargar_modulo_firmas() -> ModuleType:
-    ruta = Path(__file__).with_name("firmas_rsa")
+    ruta = Path(__file__).with_name("firmas_rsa.py")
     loader = SourceFileLoader("firmas_rsa_mod", str(ruta))
     return loader.load_module()
 
@@ -45,7 +45,7 @@ def parsear_firma(valor):
     except (TypeError, ValueError):
         raise ValueError("firma mal formada")
 
-    if firma < 0:
+    if firma <= 0:
         raise ValueError("firma mal formada")
 
     return firma
